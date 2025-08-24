@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Detection System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f5ff; /* Light blue background */
+        }
+        header {
+            background-color: #6a5acd; /* Purple background for header */
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            height: 250px; /* Adjust the height as needed */
+        }
+		.profile-picture{
+		    height: 180px; /* Adjust the height as needed */
+		}
+        nav {
+            background-color: #4169e1; /* Royal blue background for navigation */
+            padding: 10px 0;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0 15px;
+            font-size: 18px; /* Adjust font size as needed */
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .tab-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .tab-links a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4169e1; /* Royal blue background for tabs */
+            margin: 0 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+        }
+        .tab-links a.active {
+            background-color: #6a5acd; /* Purple background for active tab */
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .tab-content {
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        #alerts-tab, #emergency-contacts-tab, #area-alerts-tab {
+            display: none;
+        }
+        #sensor-data-tab {
+            display: block;
+        }
+        .sensor-reading {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .alert {
+            background-color: #ffe6e6; /* Light red background for alerts */
+            border-left: 4px solid #ff9999; /* Red border for alerts */
+        }
+        .safe {
+            background-color: #e6ffe6; /* Light green background for safe readings */
+            border-left: 4px solid #99ff99; /* Green border for safe readings */
+        }
+        .admin-panel {
+            font-size: 14px; /* Smaller font size for admin panel */
+            margin-left: 10px;
+        }
+		footer {
+            background-color: #6a5acd;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+		.icon {
+		  height: 25px; /* Adjust the height as needed */            		
+		}
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="text-align: left; font-family: 'Arial Black', sans-serif;">Fire Detection System <span class="admin-panel">Admin Panel</span></h1>
+        <img src="static\fireandsmokedetection\logo.png" alt="logo" class="logo">
+    </header>
+    <div class="container">
+        <div class="tab-links">		
+            <a href="#" data-tab="profiles">Profile</a>
+			<a href="#" class="active" data-tab="sensor-data">CO2 Sensor Data</a>
+            <a href="#" data-tab="alerts">Alerts</a>
+            <a href="#" data-tab="about">About</a>
+            <a href="#" data-tab="area-alerts">Area Alerts</a>
+        </div>
+        <div id="sensor-data-tab" class="tab-content">
+            <h2>CO2 Sensor Readings</h2>
+            <div id="sensor-data-container">
+                {% for sensor in sensors %}
+                <div class="sensor-reading {% if sensor.co2_level > 1000 %}alert{% else %}safe{% endif %}">
+                    <p>CO2 Level: {{ sensor.co2_level }} ppm</p>
+                    <p>Timestamp: {{ sensor.timestamp }}</p>
+                    <p>Status: {% if sensor.co2_level > 1000 %}Alert{% else %}Safe{% endif %}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div id="alerts-tab" class="tab-content">
+            <h2>Active Alerts</h2>
+            <div id="alerts-container">
+                {% for alert in alerts %}
+                <div class="sensor-reading alert">
+                    <p>CO2 Level: {{ alert.co2_level }} ppm</p>
+                    <p>Timestamp: {{ alert.timestamp }}</p>
+                    <p>Status: Alert</p>
+                </div>
+                {% endfor %}
+                {% if not alerts %}
+                <p>No active alerts at the moment.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div id="about-tab" class="tab-content">
+            <h2>About the Fire Detection System</h2>
+            <body>
+<p>The Fire Detection System is a web-based application developed as part of the Software Development Project (CSC 1202) at Makerere University, College of Computing and Informatics Technology. This project, completed by Group 9, aims to provide an automated solution for monitoring CO2 levels and detecting potential fire hazards in real-time. Built using Django, a high-level Python web framework, the system leverages modern web technologies to deliver a responsive, secure, and scalable platform for fire safety management.</p>
+
+<h3>Project Purpose</h3>
+<p>The primary goal of this project is to create an efficient and user-friendly system that allows users to:</p>
+<ul>
+<li>Monitor CO2 levels through sensor data input.</li>
+<li>Receive alerts for abnormal CO2 readings that may indicate a fire.</li>
+<li>Access emergency contacts and user profiles for quick reference during critical situations.</li>
+<p>By automating fire detection and alerting authorities, this system seeks to reduce response times and mitigate the risks associated with fire outbreaks, particularly in high-risk areas such as residential and commercial buildings.</p>
+</ul>
+<h3>Key Features</h3>
+
+<p>User Authentication: Secure login and registration for users to manage their accounts.</p>
+<p>Sensor Data Input: A form for users to submit CO2 sensor readings, which are stored and analyzed.</p>
+<p>Real-Time Alerts: Automatic detection of dangerous CO2 levels, triggering alerts for immediate action.</p>
+<p>User Profiles: A profile page displaying user information, including contact details and roles.</p>
+<p>Emergency Contacts: A dedicated section providing quick access to critical contacts like fire departments.</p>
+<p>Responsive Design: A mobile-friendly interface ensuring accessibility across devices.</p>
+
+<h3>Technologies Used</h3>
+
+<p>Django: The core web framework used for backend development, following the Model-Template-View (MTV) architecture.
+<p>HTML/CSS/JavaScript: Frontend technologies for creating a dynamic and interactive user interface.</p>
+<p>SQLite: A lightweight database for storing sensor data and user information during development.</p>
+<p>Static Files: Django’s static file handling for managing images, stylesheets, and scripts.</p>
+
+<h3>Team Members</h3>
+<p>This project was developed by Group 9, consisting of the following members:</p>
+<ul>
+<li>Ssempala Harrison Solomon (2400720174) - Project setup and model development.</li>
+<li>Agaba Joel Muhanguzi (240072386) - View logic and URL configuration.</li>
+<li>Nalugo Linda (2400724447) - HTML templates and UI design.</li>
+<li>Shenaz Ibrahim Adam (2400726592) - Documentation and report writing.</li>
+</ul>
+
+<p>Each member contributed to the project’s success by leveraging their strengths in software development, design, and documentation.</p>
+<p>Significance and Applications</p>
+<p>The Fire Detection System demonstrates the practical application of web development principles in solving real-world problems. By integrating user authentication, data input, and real-time monitoring, the system provides a scalable solution for fire safety management. Its modular design allows for future enhancements, such as integrating with IoT devices for live sensor data or expanding to include smoke detection capabilities.</p>
+<p>This project not only fulfills the coursework requirements but also serves as a foundation for further exploration into automated safety systems, showcasing the potential of Django in building secure and efficient web applications.</p>
+
+			</body>
+        </div>
+        <div id="area-alerts-tab" class="tab-content">
+            <h2>Area Alerts</h2>
+            <p>No area alerts at the moment.</p>
+        </div>
+		<div id="profiles-tab" class="tab-content">
+            <h2>User Profile</h2>
+            <div class="profile-info">
+			<center>
+                <img src="static\fireandsmokedetection\profile.png" alt="profile picture" class="profile-picture">
+                <p><strong>Name:</strong> Kiwanuka Fahad</p>
+                <p><strong>Status:</strong> Admin</p>
+                <p><strong>Post:</strong> Jinja Post Station</p>
+                <p><strong>Email:</strong> Kiwanuka@332gmail.com</p>
+                <p><strong>Contact:</strong> +256 786636536</p>
+                <p><strong>Years Active:</strong> 3</p>
+                <p><strong>Rank:</strong> Captain Fire Brigade</p>
+			</center>
+            </div>
+    </div>
+	<footer>
+        <h3>Emergency Contacts</h3>
+        <ul>
+            <li>Fire Department: +1234567890</li>
+            <li>Emergency Services: +0987654321</li>
+			<img src="static\fireandsmokedetection\whatssapp.png" alt="whatssapp" class="icon">
+			<img src="static\fireandsmokedetection\facebook.png" alt="facebook" class="icon">
+			<img src="static\fireandsmokedetection\instagram.png" alt="instagrams" class="icon">
+        </ul>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabLinks = document.querySelectorAll('.tab-links a');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Hide all tabs
+                    document.querySelectorAll('.tab-content').forEach(tab => {
+                        tab.style.display = 'none';
+                    });
+                    
+                    // Remove active class from all links
+                    tabLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    // Show the selected tab
+                    document.getElementById(tabId + '-tab').style.display = 'block';
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

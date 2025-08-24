@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fire and Smoke Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 10px 0; padding: 10px; background-color: #f4f4f4; }
+        .alert { background-color: #ffcccc; }
+        .safe { background-color: #ccffcc; }
+    </style>
+</head>
+<body>
+    <h1>CO2 Sensor Readings</h1>
+    <ul>
+        {% for sensor in sensors %}
+            <li class="{% if sensor.co2_level > 1000 %}alert{% else %}safe{% endif %}">
+                Reading: {{ sensor.co2_level }} ppm at {{ sensor.timestamp }} (Status: {% if sensor.co2_level > 1000 %}alert{% else %}safe{% endif %})
+            </li>
+        {% endfor %}
+    </ul>
+    <p>Total Readings: {{ sensors|length }}</p>
+</body>
+</html>
